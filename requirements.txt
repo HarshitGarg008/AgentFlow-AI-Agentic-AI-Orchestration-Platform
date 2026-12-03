@@ -1,0 +1,14 @@
+langgraph
+langchain
+langchain-core
+langchain-community
+ipykernel
+langchain-openai
+langchain-groq
+python-dotenv
+arxiv
+wikipedia
+langgraph-cli[inmem]
+faiss-cpu
+streamlit
+tavily-python
