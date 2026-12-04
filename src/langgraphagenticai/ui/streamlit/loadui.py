@@ -15,6 +15,8 @@ class LoadStreamlitUI:
         )
 
         st.header("🤖 " + self.config.get_page_title())
+        st.session_state.timeframe = ''
+        st.session_state.IsFetchButtonClicked = False
 
         with st.sidebar:
 
@@ -54,7 +56,7 @@ class LoadStreamlitUI:
                 "Select Usecases", usecase_options
             )
 
-            if self.user_controls["selected_usecase"] == "Chatbot With Web Search":
+            if self.user_controls["selected_usecase"] == "Chatbot With Web Search" or self.user_controls["selected_usecase"] == "AI News":
 
                 self.user_controls["TAVILY_API_KEY"] = st.text_input(
                     "TAVILY API Key",
@@ -68,5 +70,20 @@ class LoadStreamlitUI:
                         "⚠️ Please enter your TAVILY API key. "
                         "https://app.tavily.com/home"
                     )
+            
+            if self.user_controls['selected_usecase']=="AI News":
+                st.subheader("📰 AI News Explorer ")
+                            
+                with st.sidebar:
+                    time_frame = st.selectbox(
+                        "📅 Select Time Frame",
+                        ["Daily", "Weekly", "Monthly"],
+                        index=0
+                    )
+                    if st.button("🔍 Fetch Latest AI News", use_container_width=True):
+                        st.session_state.IsFetchButtonClicked = True
+                        st.session_state.timeframe = time_frame
+                    
+
 
         return self.user_controls
